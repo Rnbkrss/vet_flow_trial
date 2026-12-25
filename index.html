@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'; connect-src 'none'">
-<title>VetFlow Classic · UAT 0.9.5</title>
+<title>VetFlow Classic · UAT 0.9.6</title>
 <style>
 :root{color-scheme:light;--bg:#f6f5f0;--paper:#fffefa;--ink:#203634;--muted:#526561;--teal:#135f52;--dark:#163e37;--line:#d6e0d9;--soft:#e8f1eb;--warm:#f7eddd;--warn:#884a16;--danger:#9a343a}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 'Segoe UI',Tahoma,sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer;color:var(--ink);border:1px solid var(--line);border-radius:9px;background:white;padding:.55rem .8rem}button:hover{border-color:var(--teal);background:var(--soft)}button:disabled{opacity:.58;cursor:default}.primary{background:var(--teal);border-color:var(--teal);color:white}.primary:hover{background:#104b41}.danger{color:var(--danger)}:focus-visible{outline:3px solid #178b78;outline-offset:2px}
@@ -154,13 +154,13 @@ nav button.nav-toggle{font-size:14px;padding:9px 8px}
 <a class="skip-link" href="#view">ข้ามไปเนื้อหาหลัก</a>
 <div class="shell">
 <aside>
-  <div class="brand-row"><div class="brand"><span class="brand-mark" aria-hidden="true">V</span><div><strong>VetFlow</strong><small>Classic · UAT 0.9.5</small></div></div>
+  <div class="brand-row"><div class="brand"><span class="brand-mark" aria-hidden="true">V</span><div><strong>VetFlow</strong><small>Classic · UAT 0.9.6</small></div></div>
   <button id="mobile-menu" class="mobile-menu" type="button" aria-controls="nav" aria-expanded="false">เมนูงาน</button></div>
   <nav id="nav" aria-label="เมนูหลัก" data-expanded="false"></nav>
   <p class="small">ใช้ชื่อและข้อมูลสมมติเท่านั้น</p>
 </aside>
 <div class="workspace">
-  <header class="top"><div><span class="tag trial-tag">UAT 0.9.5</span><span class="small muted">ข้อมูลสมมติเท่านั้น · ไม่เชื่อมระบบคลินิก</span></div><button id="guide">วิธีลองใช้</button></header>
+  <header class="top"><div><span class="tag trial-tag">UAT 0.9.6</span><span class="small muted">ข้อมูลสมมติเท่านั้น · ไม่เชื่อมระบบคลินิก</span></div><button id="guide">วิธีลองใช้</button></header>
   <p id="feedback" class="feedback" role="status"></p>
   <main id="view" aria-busy="true" tabindex="-1"></main>
 </div>
@@ -833,8 +833,7 @@ function registrySearch(onCreate){
   const found=()=>{
     const text=search.value.trim().toLowerCase();
     if(!text)return [];
-    return animals().filter(pet=>[pet.hn,pet.pet,pet.owner,pet.phone,pet.profile?.microchip,pet.profile?.legacyHn,pet.documentNumber]
-      .some(value=>typeof value==='string'&&value.toLowerCase().includes(text)));
+    return animals().filter(pet=>classicPetMatches(pet,text)||String(pet.documentNumber??'').toLowerCase().includes(text));
   };
   const actionFor=pet=>{
     const current=state.visits.find(v=>v.hn.toUpperCase()===pet.hn.toUpperCase()&&active(v));
@@ -907,9 +906,10 @@ function register(pet=null,appointment=null){
     let id;
     return save(store=>{
       if(!pet)fields.hn=allocateClassicCode(store,'hn');
-      const same=store.visits.filter(row=>row.hn.toUpperCase()===fields.hn);
+      const same=store.visits.filter(row=>canonicalHn(store,row.hn)===fields.hn);
       const animal=store.animals.find(row=>row.hn===fields.hn);
       assert(pet||!animal,'HN นี้มีทะเบียนแล้ว กรุณาเลือกสัตว์จากทะเบียนเดิม');
+      assert(!animal?.mergedInto,'HN นี้ถูกรวมแล้ว กรุณาเลือกทะเบียนหลัก');
       assert(!animal?.deceased,'สัตว์ตัวนี้บันทึกว่าเสียชีวิตแล้ว เปิดเคสใหม่ไม่ได้ (P-16)');
       if(pet){
         const owner=store.owners.find(row=>row.id===animal?.ownerId);
@@ -1178,7 +1178,7 @@ function ownerForm(owner){
       if(!owner){addOwner(store,name,phone).details=details;return}
       const current=store.owners.find(row=>row.id===owner.id);
       assert(current?.version===owner.version,'ทะเบียนเจ้าของเปลี่ยนแล้ว กรุณาเปิดใหม่');
-      Object.assign(current,{name,phone,details,version:current.version+1});
+      Object.assign(current,{name,phone,details:{...current.details,...Object.fromEntries(Object.keys(ownerFields).map(k=>[k,details[k]??'']))},version:current.version+1});
     },'บันทึกทะเบียนเจ้าของแล้ว');
   });
 }
@@ -1325,7 +1325,7 @@ function book(pet,previous,defaults={}){
       }else{
         store.appointments.push({...fields,id:serial('APT',++store.appointmentSequence),hn:pet.hn,status:'booked',stamp:0,history:[]});
       }
-    },'บันทึกนัดแล้ว');
+    },'บันทึกนัดแล้ว',()=>{if(route==='appointment'){calendarDate=date;visitDay=date}});
   },pet.pet+' · '+pet.hn);
 }
 
@@ -3064,11 +3064,11 @@ async function readAnimalProfile(fields,previous={}){
   const values=optionalFields(fields,Object.keys(animalFields));
   assert(!values.dob||values.dob<=day(),'วันเกิดต้องไม่อยู่ในอนาคต');
   const photo=await readAttachment(fields.get('photo'),true);
-  return {...values,photo:photo??previous.photo??null};
+  return {...values,note:previous.note,photo:photo??previous.photo??null};
 }
 
 function checkMicrochip(store,value,excluded){
-  if(value)assert(!store.animals.some(row=>row.hn!==excluded&&row.profile?.microchip&&receiptKey(row.profile.microchip)===receiptKey(value)),
+  if(value)assert(!store.animals.some(row=>!row.mergedInto&&row.hn!==excluded&&row.profile?.microchip&&receiptKey(row.profile.microchip)===receiptKey(value)),
     'ไมโครชิปนี้อยู่ในทะเบียนสัตว์ตัวอื่น');
 }
 
@@ -5042,7 +5042,7 @@ const views={
   forms:medicalFormsView,duties:dutiesView,expenses:expensesView,slips:slipView,packages:packagesView,analytics:analyticsView
 };
 
-/* VetFlow Classic v0.9.5. Presentation/navigation adapter over the UAT engine.
+/* VetFlow Classic v0.9.6. Presentation/navigation adapter over the UAT engine.
  * No new billing/stock persistence paths. All data lives in a separate demo DB. */
 const classicGroups = [
   ['Counter',['counter','finance','service','ward']],
@@ -5236,7 +5236,7 @@ function clearQueue(){
 }
 function queueCapture(){
   const form=document.getElementById('classic-register');
-  if(form)for(const [k,v] of new FormData(form))if(typeof v==='string'||v.size)queueDraft[k]=v;
+  if(form)for(const [k,v] of new FormData(form))if(k!=='hn'&&!form.elements.namedItem(k)?.readOnly&&(typeof v==='string'||v.size))queueDraft[k]=v;
 }
 function queueChoosePet(p,appointment=null){
   clearQueue();queueHN=p.hn;queueOwnerId=p.ownerId;queueSelection=p;
@@ -5281,6 +5281,8 @@ function classicAppointmentSearch(){
   queueSearchDialog('Appoint Search',q=>state.appointments.filter(a=>a.status==='booked').flatMap(a=>{const p=animals().find(p=>p.hn===a.hn);return p&&[a.id,p.hn,p.pet,p.owner,a.date].some(v=>String(v).toLowerCase().includes(q))?[[{p,a},[a.id,a.date+' '+a.time,p.pet,p.hn,p.owner,a.vet]]]:[]}),({p,a})=>queueChoosePet(p,a),['Appointment','Date','Pet Name','HN.','Owner','Veterinary']);
 }
 function classicQueue(){
+  if(queueHN&&!animals().some(p=>p.hn===queueHN))clearQueue();
+  if(queueOwnerId&&!state.owners.some(o=>o.id===queueOwnerId&&!o.mergedInto))clearQueue();
   const pet=animals().find(p=>p.hn===queueHN);
   const owner=state.owners.find(o=>o.id===(pet?.ownerId||queueOwnerId)&&!o.mergedInto);
   const current=pet&&state.visits.find(v=>canonicalHn(state,v.hn)===pet.hn&&active(v));
@@ -5379,9 +5381,8 @@ function classicQueue(){
       await save(store=>{
         result=commitClassicRegistration(store,{pet:queueSelection??pet,owner:queueOwnerSelection??owner,identity,petData,triage:triageData,appointmentId:queueAppointmentId,requestId,openVisit});
       },openVisit?'ลงคิว OPD แล้ว':'บันทึกทะเบียนแล้ว',()=>{
-        clearQueue();
-        if(result.visitId)focusCase(result.visitId);
-        else {queueHN=result.hn;const p=animals().find(a=>a.hn===result.hn);queueSelection=p;queueOwnerId=p?.ownerId??'';queueOwnerSelection=state.owners.find(o=>o.id===queueOwnerId)}
+        if(result.visitId){focusCase(result.visitId);clearQueue()}
+        else {clearQueue();queueHN=result.hn;const p=animals().find(a=>a.hn===result.hn);queueSelection=p;queueOwnerId=p?.ownerId??'';queueOwnerSelection=state.owners.find(o=>o.id===queueOwnerId)}
       });
     }catch(e){error.textContent=e.message}
     finally{saveReg.disabled=!!pet;enqueue.disabled=!!pet?.deceased}
@@ -5520,7 +5521,7 @@ function classicReportIndex(){
 }
 function classicGap(m){
   const related={'16':'18','27':'26','28':'26','43':'10','52':'53','54':'53','55':'63','56':'63'}[classicId];
-  return [classicHeading(m.heading||m.label),card('',el('p','ยังไม่พร้อมใน v0.9.5','classic-note'),
+  return [classicHeading(m.heading||m.label),card('',el('p','ยังไม่พร้อมใน v0.9.6','classic-note'),
     el('p','หน้านี้อยู่ในผัง Classic แล้ว แต่คู่ฟังก์ชันยังไม่ยืนยัน จึงยังไม่สร้างหรือคำนวณข้อมูลแทนต้นฉบับ'),
     ...(related?[btn('ดูงานที่มีอยู่: '+classicScreens[related].label,()=>classicGo(related))]:[]))];
 }
@@ -5608,7 +5609,7 @@ function setupNavigation(){
   for(const [key,label] of Object.entries(roles)){const option=el('option',label);option.value=key;role.append(option)}
   role.value=currentRole;
   role.onchange=()=>{
-    currentRole=role.value;remember('role',currentRole);classicContext.clear();clearQueue();classicSearchText=classicHistoryPet='';
+    currentRole=role.value;remember('role',currentRole);classicContext.clear();clearQueue();examDrafts.clear();classicSearchText=classicHistoryPet='';
     query=historyHN=visitDay=visitEndDay='';filter='all';find.value='';draw();classicSetPage('00');render(true);resetScroll();
   };
   const roleBox=el('label',undefined,'role-pick');roleBox.append(el('span','บทบาททดลอง','small'),role);
@@ -5666,7 +5667,7 @@ function render(focusHeading=false){
 $('mobile-menu').onclick=()=>setMenu($('nav').dataset.expanded!=='true');
 $('dialog-close').onclick=dismissDialog;
 $('guide').onclick=()=>{
-  $('dialog-title').textContent='VetFlow Classic · UAT 0.9.5';
+  $('dialog-title').textContent='VetFlow Classic · UAT 0.9.6';
   const steps=el('ol');
   for(const text of ['Counter → Queue/Register → Pet Search. ค้น “เต่า” จะมีทะเบียนสมมติ 2 ตัว เลือกตัวที่ต้องการโดยดู HN.',
     'กรอกทะเบียนเจ้าของและสัตว์ในหน้าเดียว เลือกหมอและห้อง จากนั้นบันทึกทะเบียนหรือลงคิวตรวจ',
