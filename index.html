@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'; connect-src 'none'">
-<title>VetFlow Classic · UAT 0.9.0</title>
+<title>VetFlow Classic · UAT 0.9.5</title>
 <style>
 :root{color-scheme:light;--bg:#f6f5f0;--paper:#fffefa;--ink:#203634;--muted:#526561;--teal:#135f52;--dark:#163e37;--line:#d6e0d9;--soft:#e8f1eb;--warm:#f7eddd;--warn:#884a16;--danger:#9a343a}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 'Segoe UI',Tahoma,sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer;color:var(--ink);border:1px solid var(--line);border-radius:9px;background:white;padding:.55rem .8rem}button:hover{border-color:var(--teal);background:var(--soft)}button:disabled{opacity:.58;cursor:default}.primary{background:var(--teal);border-color:var(--teal);color:white}.primary:hover{background:#104b41}.danger{color:var(--danger)}:focus-visible{outline:3px solid #178b78;outline-offset:2px}
@@ -143,19 +143,24 @@ nav button.nav-toggle{font-size:14px;padding:9px 8px}
 @media(max-width:850px){.shell{grid-template-columns:1fr}aside{padding:10px 13px}.classic-tiles{gap:9px}.classic-tile{min-height:105px}.classic-two{grid-template-columns:1fr}.classic-two .card{min-height:0}.top{padding:9px 0}.top>div{gap:5px}}
 @media(max-width:480px){.classic-tiles{grid-template-columns:1fr 1fr}.classic-tile{padding:11px;min-height:104px}.classic-tile .tile-label{font-size:12px}.classic-tile strong{font-size:24px}.classic-controls{align-items:stretch}.classic-controls label{flex:1}.classic-controls input[type=search]{min-width:0;width:100%}}
 
+
+.register-top{display:flex;align-items:flex-end;flex-wrap:wrap;gap:8px;padding:12px;background:var(--paper);border:1px solid var(--line);border-radius:10px;position:sticky;top:0;z-index:3}
+.register-top label{flex:1;min-width:130px;font-size:13px}.register-top input,.register-top select{min-height:38px}.register-actions{display:flex;flex-wrap:wrap;gap:6px;margin-left:auto}.register-q{display:grid;font-size:13px;min-width:54px}.queue-number{display:block;min-height:38px;border-radius:6px;background:var(--soft);padding:7px;font-weight:700;text-align:center}.register-panels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:14px 0}.register-panels .card{min-width:0;margin:0}.register-panel-actions,.register-tabs{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.register-tabs{border-bottom:1px solid var(--line);padding-bottom:6px}.register-tabs button{padding:6px 12px;min-height:34px;font-size:13px}.register-tabs .selected-tab{background:var(--soft);border-color:var(--teal);font-weight:700}.register-panels .fields{gap:10px 12px}.register-panels .fields[hidden],.register-panels [hidden]{display:none!important}.register-panels input,.register-panels select{min-height:38px}.register-panels label{font-size:13px}.register-panels .card h2{font-size:18px}.register-panel-actions button,.register-actions button{min-height:38px;font-size:13px}.wide-search{width:min(1100px,calc(100vw - 32px))}.clinical-editor{width:min(1180px,calc(100vw - 48px));max-height:calc(100dvh - 30px)}.clinical-editor textarea{min-height:155px;line-height:1.6}.clinical-editor [name=history],.clinical-editor [name=findings]{min-height:180px}.clinical-editor header{position:sticky;top:0;background:var(--paper);z-index:3}.calendar-add{font-size:12px;color:var(--teal);margin-bottom:4px}.merge-preview{padding:10px;border:1px solid var(--line);border-radius:8px}.calendar-grid .card .calendar-add{width:auto}
+@media(max-width:900px){.register-panels{grid-template-columns:1fr}.register-top{position:static}.clinical-editor,.wide-search{width:calc(100vw - 18px)}}
+
 </style>
 </head>
 <body>
 <a class="skip-link" href="#view">ข้ามไปเนื้อหาหลัก</a>
 <div class="shell">
 <aside>
-  <div class="brand-row"><div class="brand"><span class="brand-mark" aria-hidden="true">V</span><div><strong>VetFlow</strong><small>Classic · UAT 0.9.0</small></div></div>
+  <div class="brand-row"><div class="brand"><span class="brand-mark" aria-hidden="true">V</span><div><strong>VetFlow</strong><small>Classic · UAT 0.9.5</small></div></div>
   <button id="mobile-menu" class="mobile-menu" type="button" aria-controls="nav" aria-expanded="false">เมนูงาน</button></div>
   <nav id="nav" aria-label="เมนูหลัก" data-expanded="false"></nav>
   <p class="small">ใช้ชื่อและข้อมูลสมมติเท่านั้น</p>
 </aside>
 <div class="workspace">
-  <header class="top"><div><span class="tag trial-tag">UAT 0.9.0</span><span class="small muted">ข้อมูลสมมติเท่านั้น · ไม่เชื่อมระบบคลินิก</span></div><button id="guide">วิธีลองใช้</button></header>
+  <header class="top"><div><span class="tag trial-tag">UAT 0.9.5</span><span class="small muted">ข้อมูลสมมติเท่านั้น · ไม่เชื่อมระบบคลินิก</span></div><button id="guide">วิธีลองใช้</button></header>
   <p id="feedback" class="feedback" role="status"></p>
   <main id="view" aria-busy="true" tabindex="-1"></main>
 </div>
@@ -576,6 +581,7 @@ function input(name,label,{type='text',choices,value='',required=true,max,min,st
 }
 
 function form(title,fields,label,onSubmit,description=''){
+  $('dialog').classList.remove('clinical-editor','wide-search');
   $('dialog-title').textContent=title;
   const body=$('dialog-body'), section=el('form'), grid=el('div',undefined,'fields');
   section.dataset.generation=state.generation;
@@ -862,7 +868,7 @@ function register(pet=null,appointment=null){
   const identity=[
     input('pet','ชื่อสัตว์สมมติ',{value:pet?.pet,locked:!!pet}),
     input('owner','ชื่อเจ้าของสมมติ',{value:pet?.owner,locked:!!pet}),
-    input('hn','HN สมมติ',{value:pet?.hn??suggestHn(),locked:!!pet}),
+    input('hn','HN สมมติ',{value:pet?.hn??'Auto',locked:true}),
     input('species','ชนิดสัตว์',pet?{value:pet.species,locked:true}:{choices:referenceChoices('species')})
   ];
   const triage=triageFields(pet?{vet:appointment?.vet&&appointment.vet!=='ยังไม่ระบุ'?appointment.vet:pet.vet,room:pet.room}:{});
@@ -900,6 +906,7 @@ function register(pet=null,appointment=null){
     const profile=pet?null:await readAnimalProfile(data);
     let id;
     return save(store=>{
+      if(!pet)fields.hn=allocateClassicCode(store,'hn');
       const same=store.visits.filter(row=>row.hn.toUpperCase()===fields.hn);
       const animal=store.animals.find(row=>row.hn===fields.hn);
       assert(pet||!animal,'HN นี้มีทะเบียนแล้ว กรุณาเลือกสัตว์จากทะเบียนเดิม');
@@ -1110,16 +1117,16 @@ function ipdView(){
 function animals(){
   const visits=new Map(state.visits.slice().reverse().map(visit=>[visit.hn.toUpperCase(),visit]));
   const owners=new Map(state.owners.map(owner=>[owner.id,owner]));
-  return state.animals.map(animal=>{
+  return state.animals.filter(animal=>!animal.mergedInto).map(animal=>{
     const owner=owners.get(animal.ownerId);
-    return {...visits.get(animal.hn),...animal,owner:owner.name,ownerVersion:owner.version,phone:owner.phone,documentNumber:owner.details?.documentNumber};
+    return {...visits.get(animal.hn),...animal,owner:owner.name,ownerVersion:owner.version,phone:owner.phone,address:owner.details?.address,documentNumber:owner.details?.documentNumber};
   });
 }
 
 // D-58: drug-allergy warning shown at the pet name and when ordering.
 function allergyOf(hn){
-  const key=String(hn??'').toUpperCase();
-  return state.animals.find(row=>row.hn.toUpperCase()===key)?.profile?.allergy??'';
+  const key=canonicalHn(state,hn);
+  return state.animals.find(row=>row.hn===key)?.profile?.allergy??'';
 }
 function allergyBadge(hn){
   const allergy=allergyOf(hn);
@@ -1150,8 +1157,8 @@ function suggestHn(){
 function ownerMatches(name,phone=''){
   const key=receiptKey(name||''),digits=String(phone).replace(/\D/g,'');
   if(key.length<2&&digits.length<6)return [];
-  const found=state.owners.filter(owner=>(key.length>=2&&(receiptKey(owner.name).includes(key)||key.includes(receiptKey(owner.name))))||
-    (digits.length>=6&&String(owner.phone).replace(/\D/g,'')===digits));
+  const found=state.owners.filter(owner=>!owner.mergedInto&&((key.length>=2&&(receiptKey(owner.name).includes(key)||key.includes(receiptKey(owner.name))))||
+    (digits.length>=6&&String(owner.phone).replace(/\D/g,'')===digits)));
   if(!found.length)return [];
   return [el('span','⚠ มีเจ้าของคล้ายกันแล้ว: '+found.slice(0,3).map(owner=>owner.name+(owner.phone?' '+owner.phone:'')+' ('+
     state.animals.filter(row=>row.ownerId===owner.id).map(row=>row.pet).join(', ')+')').join(' · ')+' · ตรวจก่อนสร้างใหม่ (P-09)')];
@@ -1178,17 +1185,18 @@ function ownerForm(owner){
 
 function animalForm(animal,ownerId){
   form(animal?'แก้ทะเบียนสัตว์':'เพิ่มสัตว์ในทะเบียน',[
-    input('hn','HN สมมติ',{value:animal?.hn??suggestHn(),locked:!!animal}),
+    input('hn','HN สมมติ',{value:animal?.hn??'Auto',locked:true}),
     input('pet','ชื่อสัตว์สมมติ',{value:animal?.pet}),
     input('species','ชนิดสัตว์',{choices:referenceChoices('species',animal?.species),value:animal?.species}),
-    input('owner','เลือกเจ้าของ',{choices:state.owners.map(row=>[row.id,row.name+' · '+row.id]),value:animal?.ownerId??ownerId}),
+    input('owner','เลือกเจ้าของ',{choices:state.owners.filter(row=>!row.mergedInto).map(row=>[row.id,row.name+' · '+row.id]),value:animal?.ownerId??ownerId}),
     ...animalProfileFields(animal?.profile)
   ],'บันทึกสัตว์',async fields=>{
-    const hn=fieldValue(fields,'hn').toUpperCase(),pet=fieldValue(fields,'pet');
+    let hn=fieldValue(fields,'hn').toUpperCase();const pet=fieldValue(fields,'pet');
     const species=fieldValue(fields,'species'),owner=fieldValue(fields,'owner');
     const profile=await readAnimalProfile(fields,animal?.profile);
     return save(store=>{
-      assert(store.owners.some(row=>row.id===owner),'ไม่พบเจ้าของในทะเบียน');
+      assert(store.owners.some(row=>row.id===owner&&!row.mergedInto),'ไม่พบเจ้าของในทะเบียน');
+      if(!animal)hn=allocateClassicCode(store,'hn');
       checkMicrochip(store,profile.microchip,hn);
       const entry=store.animals.find(row=>row.hn===hn);
       if(animal){
@@ -1215,7 +1223,7 @@ function registryView(){
     const pets=animals().filter(matches);
     results.replaceChildren(table(['HN','สัตว์','เจ้าของ','ทะเบียน'],pets.map(pet=>{
       const actions=el('div',undefined,'form-actions');
-      const current=state.visits.find(v=>v.hn.toUpperCase()===pet.hn&&active(v));
+      const current=state.visits.find(v=>canonicalHn(state,v.hn)===pet.hn&&active(v));
       const gone=!current&&isDeceased(pet.hn);
       actions.append(
         current?btn('เปิดเคส '+pet.pet,()=>showCase(current.id)):gone?badge('เสียชีวิตแล้ว','bad'):btn('ลงคิว '+pet.pet,()=>register(pet),'primary'),
@@ -1290,7 +1298,7 @@ const appointmentVets=['ยังไม่ระบุ','สพ. ฝึก A','�
 const timeMinutes=time=>Number(time.slice(0,2))*60+Number(time.slice(3,5));
 
 function book(pet,previous,defaults={}){
-  form(previous?'เลื่อนนัด':'ทำนัดติดตาม',[
+  form(previous?'เลื่อนนัด':'ทำนัด '+pet.pet+' · '+pet.hn,[
     input('date','วันที่นัด',{type:'date',min:day(),value:previous?.date??defaults.date??day()}),
     input('time','เวลานัด',{type:'time',value:previous?.time??'09:00'}),
     input('duration','ระยะเวลานัด (นาที)',{type:'number',min:5,max:180,value:previous?.duration??30}),
@@ -1303,7 +1311,7 @@ function book(pet,previous,defaults={}){
     assert(date>=day(),'กรุณาเลือกวันที่ปัจจุบันหรือวันถัดไป');
     assert(Number.isInteger(duration)&&duration>=5&&duration<=180&&start+duration<=1440,'ระบุระยะเวลา 5–180 นาทีและนัดต้องไม่ข้ามวัน');
     return save(store=>{
-      assert(!animalOf(pet.hn,store)?.deceased,'สัตว์ตัวนี้บันทึกว่าเสียชีวิตแล้ว ทำนัดไม่ได้ (P-16)');
+      assert(store.animals.some(a=>a.hn===pet.hn&&!a.mergedInto&&!a.deceased),'ทะเบียนสัตว์เปลี่ยนหรือเสียชีวิตแล้ว กรุณาค้นใหม่');
       const existing=previous&&store.appointments.find(row=>row.id===previous.id);
       assert(!previous||(existing?.status==='booked'&&existing.stamp===previous.stamp),'นัดนี้ถูกแก้ไขแล้ว');
       const overlap=store.appointments.filter(row=>row.id!==previous?.id&&row.status==='booked'&&row.date===date&&
@@ -1346,7 +1354,7 @@ function appointmentView(){
     results.replaceChildren(table(['เลขนัด','วันที่ / เวลา','สัตว์','สัตวแพทย์','เรื่องนัด','สถานะ',''],entries.map(entry=>{
       const pet=pets.get(entry.hn);
       const actions=el('div',undefined,'form-actions');
-      if(entry.status==='booked'&&pet)actions.append(btn('มาถึง '+entry.id,()=>register(pet,entry),'primary'),
+      if(entry.status==='booked'&&pet)actions.append(btn('มาถึง '+entry.id,()=>{classicGo('01');queueChoosePet(pet,entry)},'primary'),
         btn('เลื่อน '+entry.id,()=>book(pet,entry)),btn('ยกเลิก '+entry.id,()=>cancelAppointment(entry)),btn('พิมพ์ '+entry.id,()=>print(entry,pet)));
       if(appointmentDue(entry))actions.append(btn('ไม่มาตามนัด '+entry.id,()=>markNoShow(entry)));
       if(entry.status==='arrived')actions.append(btn('เปิดเคส '+entry.id,()=>showCase(entry.visitId)));
@@ -1361,7 +1369,7 @@ function appointmentView(){
     }),'ไม่พบนัดตามตัวกรอง'));
   }
   date.onchange=()=>{visitDay=date.value;redraw()};
-  tools.append(date,btn('เลือกสัตว์เพื่อทำนัด',()=>go('registry'),'primary'));
+  tools.append(date,btn('เลือกสัตว์เพื่อทำนัด',()=>choosePetForAppointment(date.value||calendarDate||day()),'primary'));
   redraw();
   return [head('ปฏิทินนัดหมาย','ติดตามนัดรายวันและลงคิวจากนัดเมื่อสัตว์มาถึง'),appointmentCalendar(),card('รายการนัด',tools,results)];
 }
@@ -1517,11 +1525,13 @@ const examFields={
 const examNumbers=['temperature','weight','pulse','resp'];
 const measuredTime=value=>[day(value),new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Bangkok',hour:'2-digit',minute:'2-digit'}).format(value)].join('T');
 
+const examDrafts=new Map();
 function progress(visit){
+  const draftKey=visit.id+'|'+visit.status;const draft=examDrafts.get(draftKey)??{};
   const fields=Object.entries(examFields).map(([key,label])=>input(key,label,{
     type:key==='measured'?'datetime-local':['history','findings','assessment','plan'].includes(key)?'textarea':'text',
     choices:key==='symptomCode'?referenceChoices('symptoms',visit.symptomCode,true):key==='diagnosisCode'?referenceChoices('diagnoses',null,true):undefined,
-    required:key==='measured'||key==='findings',value:({measured:measuredTime(Date.now()),weight:visit.weight,pressure:visit.pressure,symptomCode:visit.symptomCode})[key]??''
+    required:key==='measured'||key==='findings',max:['history','findings','assessment','plan'].includes(key)?12000:undefined,value:draft[key]??({measured:measuredTime(Date.now()),weight:visit.weight,pressure:visit.pressure,symptomCode:visit.symptomCode})[key]??''
   }));
   form(visit.status==='admitted'?'บันทึกติดตาม IPD':'บันทึกผลตรวจ OPD',fields,'บันทึกผลตรวจ',data=>{
     const entry=Object.fromEntries(Object.keys(examFields).map(key=>[key,String(data.get(key)).trim()]));
@@ -1531,8 +1541,10 @@ function progress(visit){
     return onVisit(visit.id,row=>{
       assert(started(row)&&row.status===visit.status,'สถานะเคสเปลี่ยนแล้ว กรุณาเปิดฟอร์มตรวจใหม่');
       row.events.unshift({type:'progress',time:Date.now(),exam:entry,phase:row.status==='admitted'?'IPD':'OPD'});
-    },'บันทึกผลตรวจแล้ว');
-  },'แต่ละรอบตรวจจะแสดงแยกในประวัติของเคสเดิม');
+    },'บันทึกผลตรวจแล้ว',()=>examDrafts.delete(draftKey));
+  },'แต่ละรอบตรวจจะแสดงแยกในประวัติของเคสเดิม · '+visit.pet+' · '+visit.hn+' · '+visit.id);
+  $('dialog').classList.add('clinical-editor');
+  $('dialog-body').querySelector('form').oninput=e=>{const d=new FormData(e.currentTarget);examDrafts.set(draftKey,Object.fromEntries(Object.keys(examFields).map(k=>[k,String(d.get(k)??'')])))};
 }
 
 function wardCase(visit){
@@ -2378,10 +2390,10 @@ function sell(){
   const totalLabel=el('p',undefined,'full checkout-total');
   totalLabel.setAttribute('aria-live','polite');
   const method=input('method','ช่องทาง',{choices:activePaymentChoices()}),channel=method.querySelector('select');
-  const customer=input('customer','สัตว์หรือเจ้าของที่ผูกบิล',{choices:[['','ลูกค้าหน้าร้าน'],...animals().map(pet=>[pet.hn,pet.pet+' · '+pet.owner])],required:false});
+  const customer=input('customer','สัตว์หรือเจ้าของที่ผูกบิล',{choices:[['','ลูกค้าหน้าร้าน (ไม่ระบุชื่อ)'],...state.owners.filter(o=>!o.mergedInto).map(o=>['OWNER:'+o.id,'เจ้าของ · '+o.name+' · '+o.id]),...animals().map(pet=>['PET:'+pet.hn,pet.pet+' · '+pet.owner+' · '+pet.hn])],required:false});
   const allergyNote=el('p',undefined,'full allergy-note');allergyNote.setAttribute('aria-live','polite');
   customer.querySelector('select').addEventListener('change',event=>{
-    const allergy=allergyOf(event.target.value);
+    const allergy=event.target.value.startsWith('PET:')?allergyOf(event.target.value.slice(4)):'';
     allergyNote.textContent=allergy?'⚠ สัตว์ตัวนี้แพ้ยา: '+allergy:'';
   });
   const split=input('split','รูปแบบรับเงิน',{choices:[['single','ช่องทางเดียว'],['many','หลายช่องทาง']]});
@@ -2481,9 +2493,11 @@ function sell(){
     return save(store=>{
       verifyShift(store,shift);
       const bill=serial('SALE',++store.saleSequence);
-      const hn=String(data.get('customer')),animal=store.animals.find(row=>row.hn===hn);
-      const owner=store.owners.find(row=>row.id===animal?.ownerId);
-      const sale={bill,pet:animal?.pet??'ลูกค้าหน้าร้าน',hn:animal?.hn??'',owner:owner?.name??'',time:Date.now(),billDiscount,charges:[],fills:[],payments:[]};
+      const buyer=String(data.get('customer')??'');
+      const animal=buyer.startsWith('PET:')?store.animals.find(row=>row.hn===buyer.slice(4)&&!row.mergedInto):null;
+      const owner=store.owners.find(row=>!row.mergedInto&&row.id===(buyer.startsWith('OWNER:')?buyer.slice(6):animal?.ownerId));
+      assert(!buyer||owner&&(!buyer.startsWith('PET:')||animal),'ทะเบียนผู้ซื้อเปลี่ยนแล้ว กรุณาเลือกใหม่');
+      const sale={bill,pet:animal?.pet??(owner?'':'ลูกค้าหน้าร้าน'),hn:animal?.hn??'',owner:owner?.name??'',ownerId:owner?.id??null,time:Date.now(),billDiscount,charges:[],fills:[],payments:[]};
       for(const [id,quantity] of items){
         const current=store.products[id];
         assert(current?.enabled&&current.version===products[id].version,'ทะเบียนสินค้าเปลี่ยนแล้ว กรุณาเปิดตะกร้าใหม่');
@@ -2562,7 +2576,7 @@ function vatSnapshot(item){
 function productForm(id){
   const previous=id?state.products[id]:null;
   form(previous?'แก้ทะเบียน '+id:'เพิ่มยา สินค้า หรือบริการ',[
-    input('sku','รหัสสินค้า / บริการ',{value:id,locked:!!previous,max:24}),
+    input('sku','รหัสสินค้า / บริการ',{value:id??'Auto',locked:true,max:24}),
     previous?input('kind','ประเภท',{value:productKinds[previous.kind],locked:true}):
       input('kind','ประเภท',{choices:Object.entries(productKinds)}),
     input('label','ชื่อรายการ',{value:previous?.label}),
@@ -2582,7 +2596,7 @@ function productForm(id){
     input('min','จุดเตือนสต็อก',{type:'number',min:0,max:999999,value:previous?.min??0}),
     input('enabled','สถานะ',{choices:[['yes','เปิดใช้'],['no','ปิดใช้']],value:previous?.enabled===false?'no':'yes'})
   ],'บันทึกทะเบียนสินค้า',fields=>{
-    const sku=fieldValue(fields,'sku').toUpperCase();
+    let sku=fieldValue(fields,'sku').toUpperCase();
     const kind=previous?.kind??fieldValue(fields,'kind');
     const label=fieldValue(fields,'label'),price=centsFrom(fields,'price');
     const priceReason=String(fields.get('priceReason')??'').trim(),priceApprover=String(fields.get('priceApprover')??'').trim();
@@ -2598,10 +2612,11 @@ function productForm(id){
     const useFactor=Number(String(fields.get('useFactor')).trim()||1);
     assert(quantityValid(useFactor),'ตรวจตัวคูณหน่วยใช้ยา ใช้ทศนิยมได้ไม่เกินสามตำแหน่ง');
     const pack=Number(fields.get('pack')),min=Number(fields.get('min')),enabled=fields.get('enabled')==='yes';
-    assert(/^[A-Z0-9][A-Z0-9_-]{0,23}$/.test(sku),'รหัสใช้ A–Z, 0–9, ขีด หรือขีดล่างได้');
+    assert(!previous||/^[A-Z0-9][A-Z0-9_-]{0,23}$/.test(sku),'รหัสใช้ A–Z, 0–9, ขีด หรือขีดล่างได้');
     assert(!barcode||/^[A-Z0-9-]{1,30}$/.test(barcode),'ตรวจสอบรูปแบบบาร์โค้ด');
     assert(Number.isInteger(pack)&&pack>=1&&pack<=9999&&Number.isInteger(min)&&min>=0&&min<=999999,'ตรวจจำนวนต่อแพ็กและจุดเตือน');
     return save(store=>{
+      if(!previous)sku=allocateClassicCode(store,'item');
       const item=store.products[sku];
       if(previous)assert(item?.version===previous.version,'ทะเบียนสินค้าเปลี่ยนแล้ว กรุณาเปิดใหม่');
       else assert(!item&&!Object.values(store.products).some(row=>row.barcode===sku),'รหัสรายการซ้ำกับรหัสหรือบาร์โค้ดเดิม');
@@ -3205,6 +3220,7 @@ function appointmentCalendar(){
   if(calendarMode==='day')grid.classList.add('calendar-day');
   for(let i=0;i<length;i++){
     const dateKey=spanDays(start,i),cell=card(dateKey);
+    if(dateKey>=day())cell.append(btn('+ ทำนัด',()=>choosePetForAppointment(dateKey),'calendar-add'));
     const appointments=state.appointments.filter(row=>row.date===dateKey&&row.status!=='cancelled').sort((a,b)=>a.time.localeCompare(b.time));
     for(const row of appointments){
       const pet=ownerByHn.get(row.hn);
@@ -5026,7 +5042,7 @@ const views={
   forms:medicalFormsView,duties:dutiesView,expenses:expensesView,slips:slipView,packages:packagesView,analytics:analyticsView
 };
 
-/* VetFlow Classic v0.9.0. Presentation/navigation adapter over the UAT engine.
+/* VetFlow Classic v0.9.5. Presentation/navigation adapter over the UAT engine.
  * No new billing/stock persistence paths. All data lives in a separate demo DB. */
 const classicGroups = [
   ['Counter',['counter','finance','service','ward']],
@@ -5061,6 +5077,7 @@ function classicAllowed(id){
 }
 function classicRemember(){
   if(route==='case')return;
+  if(classicId==='01')queueCapture();
   classicContext.set(classicId,{query,filter,visitDay,visitEndDay,historyHN,
     analyticsFirst,analyticsLast,analyticsBasis,scroll:document.querySelector('.workspace').scrollTop});
 }
@@ -5095,63 +5112,333 @@ function classicFields(title,values){
 }
 function classicPetMatches(p,q){
   const s=q.trim().toLocaleLowerCase();
-  return [p.hn,p.pet,p.owner,p.phone,p.species,p.profile?.microchip,p.profile?.legacyHn].some(v=>String(v??'').toLocaleLowerCase().includes(s));
+  return [p.hn,p.pet,p.owner,p.phone,p.address,p.species,p.profile?.microchip,p.profile?.legacyHn,...(p.hnAliases??[]),...state.animals.filter(a=>a.mergedInto&&canonicalHn(state,a.hn)===p.hn).map(a=>a.hn)].some(v=>String(v??'').toLocaleLowerCase().includes(s));
 }
 function classicPetTable(pets,choose){
-  const rows=pets.map(p=>[p.hn,btn(p.pet,()=>choose(p),'classic-pet-select'),p.species||'—',p.profile?.sex||'—',p.owner,p.phone||'—']);
-  const grid=table(['HN.','Pet Name','Species','Sex','Owner','Mobile'],rows,'No matching records found',true);
+  const rows=pets.map(p=>[p.hn,btn(p.pet,()=>choose(p),'classic-pet-select'),p.species||'—',p.profile?.sex||'—',p.owner,p.address||'—',p.phone||'—']);
+  const grid=table(['HN.','Pet Name','Species','Sex','Owner','Address','Mobile'],rows,'No matching records found',true);
   grid.classList.add('classic-search-table');
   grid.querySelectorAll('tbody tr').forEach((tr,i)=>tr.onclick=e=>{if(!e.target.closest('button'))choose(pets[i])});
   return grid;
 }
 function classicPetSearch(){
-  if($('dialog').open)return;
-  $('dialog-title').textContent='Pet Search';
-  const search=classicSearch(classicSearchText),result=el('div'),bar=el('div',undefined,'classic-controls');
-  const choose=p=>{queueHN=p.hn;classicSearchText=search.value;$('dialog').close();render();document.activeElement?.blur()};
-  const draw=()=>{classicSearchText=search.value;result.replaceChildren(classicPetTable(animals().filter(p=>classicPetMatches(p,search.value)),choose))};
-  bar.append(search,btn('Reset',()=>{search.value='';draw();search.focus()}));
-  search.oninput=draw;
-  $('dialog-body').replaceChildren(bar,result,btn('Close',dismissDialog));
-  draw();$('dialog').showModal();search.focus();
+  queueSearchDialog('Pet Search',q=>animals().filter(p=>classicPetMatches(p,q)).map(p=>[p,[p.hn,p.pet,p.species,p.profile?.sex||'—',p.owner,p.address||'—',p.phone||'—']]),p=>queueChoosePet(p),
+    ['HN.','Pet Name','Species','Sex','Owner','Address','Mobile']);
+}
+// Offline UAT identity services. These allocate inside the existing IndexedDB write transaction.
+function canonicalHn(store,hn){
+  let key=String(hn??'').toUpperCase(),seen=new Set();
+  while(key&&!seen.has(key)){
+    seen.add(key);const row=store.animals.find(a=>a.hn.toUpperCase()===key);
+    if(!row?.mergedInto)return row?.hn??key;
+    key=row.mergedInto.toUpperCase();
+  }
+  throw new Error('พบการอ้างอิง HN วนซ้ำ');
+}
+function allocateClassicCode(store,kind){
+  assert(['hn','item'].includes(kind),'ชนิดรหัสไม่ถูกต้อง');
+  const counters=store.classicCounters??={hn:0,item:0};
+  const used=new Set(kind==='hn'?store.animals.flatMap(a=>[a.hn,a.profile?.legacyHn,...(a.hnAliases??[])]).filter(Boolean).map(x=>String(x).toUpperCase()):Object.entries(store.products).flatMap(([k,v])=>[k,v.barcode]).filter(Boolean).map(x=>String(x).toUpperCase()));
+  let code;
+  do{code=(kind==='hn'?'HN-UAT-':'ITM-')+String(++counters[kind]).padStart(6,'0')}while(used.has(code));
+  return code;
+}
+function latestExam(visit){
+  return visit.events.filter(e=>e.exam).reduce((best,e)=>!best||e.time>best.time?e:best,null)?.exam??{};
+}
+function mergeRegistry(store,kind,from,to,reason,revision,role){
+  assert(['all','manager'].includes(role),'เฉพาะบทบาทผู้จัดการใน UAT');
+  assert(['owner','pet'].includes(kind)&&from!==to&&reason.trim(),'เลือกข้อมูลสองทะเบียนและระบุเหตุผล');
+  assert(store.revision===revision,'ข้อมูลเปลี่ยนแล้ว กรุณาตรวจตัวอย่างใหม่');
+  const rows=kind==='owner'?store.owners:store.animals,key=kind==='owner'?'id':'hn';
+  const source=rows.find(r=>r[key]===from&&!r.mergedInto),target=rows.find(r=>r[key]===to&&!r.mergedInto);
+  assert(source&&target,'ทะเบียนเปลี่ยนแล้ว');
+  if(kind==='owner'){
+    assert(!source.details?.documentNumber||!target.details?.documentNumber||receiptKey(source.details.documentNumber)===receiptKey(target.details.documentNumber),'เลขทะเบียนเจ้าของขัดกัน กรุณาตรวจข้อมูลก่อนรวม');
+    const related=store.animals.filter(a=>a.ownerId===from&&!a.mergedInto);
+    for(const a of related){a.ownerId=to;a.version++}
+    target.details={...source.details,...Object.fromEntries(Object.entries(target.details??{}).filter(([,v])=>v))};
+    if(!target.phone)target.phone=source.phone;
+  }else{
+    assert(source.ownerId===target.ownerId,'รวมเจ้าของให้ถูกต้องก่อนรวม HN');
+    assert(source.species===target.species,'ชนิดสัตว์ต่างกัน กรุณาตรวจทะเบียน');
+    assert(Boolean(source.deceased)===Boolean(target.deceased),'สถานะเสียชีวิตขัดกัน');
+    const a=source.profile??{},b=target.profile??{};
+    assert(!a.microchip||!b.microchip||receiptKey(a.microchip)===receiptKey(b.microchip),'ไมโครชิปขัดกัน');
+    // Existing active care and pending obligations need a separate reviewed migration.
+    const oldHns=new Set([from,to,...store.animals.filter(r=>r.mergedInto&&[from,to].includes(canonicalHn(store,r.hn))).map(r=>r.hn)]);
+    assert(!store.visits.some(v=>oldHns.has(v.hn)&&active(v)),'ยังมีเคสเปิดอยู่ ให้จบหรือทบทวนเคสก่อนรวม');
+    assert(!store.boardings.some(r=>oldHns.has(r.hn)&&!r.returned&&!r.cancelled&&r.status!=='returned'&&r.status!=='cancelled'),'มีรายการฝากเลี้ยงที่ต้องตรวจสอบ');
+    assert(!store.appointments.some(r=>oldHns.has(r.hn)&&r.status==='booked'),'มีนัดในอนาคต ให้ทบทวนก่อนรวม');
+    assert(!store.memberships.some(r=>oldHns.has(r.hn)&&r.left>0),'มีแพ็กเกจคงเหลือ ให้ทบทวนก่อนรวม');
+    target.profile={...a,...Object.fromEntries(Object.entries(b).filter(([,v])=>v))};
+    target.profile.allergy=[...new Set([a.allergy,b.allergy].filter(Boolean))].join(' / ');
+    target.hnAliases=[...new Set([...(target.hnAliases??[]),source.hn,...(source.hnAliases??[]),a.legacyHn].filter(Boolean))];
+  }
+  // Archived source remains referenceable by historical receipts and visits.
+  source.mergedInto=to;source.version++;target.version++;
+  (store.registryMerges??=[]).unshift({kind,from,to,reason,time:Date.now(),by:actorName(),role});
+  audit(store,'รวมทะเบียน '+kind,from+' → '+to+' · '+reason);
+}
+function mergeForm(kind){
+  if(!['all','manager'].includes(currentRole)){say('เฉพาะบทบาทผู้จัดการใน UAT',true);return}
+  const rows=kind==='owner'?state.owners.filter(o=>!o.mergedInto):animals();
+  const choices=[['','— เลือก —'],...rows.map(r=>[kind==='owner'?r.id:r.hn,kind==='owner'?r.id+' · '+r.name:r.hn+' · '+r.pet+' · '+r.owner])];
+  const from=input('merge_from','ทะเบียนที่จะรวมเข้าหลัก',{choices}),to=input('merge_to','ทะเบียนหลัก',{choices});
+  const preview=el('div',undefined,'full merge-preview');let reviewed=-1;
+  const reason=input('reason','เหตุผล',{type:'textarea'});
+  const check=input('confirm','พิมพ์ MERGE เพื่อยืนยัน',{max:5});
+  const previewBtn=btn('ตรวจผลก่อนรวม',()=>{
+    const f=from.querySelector('select').value,t=to.querySelector('select').value;
+    try{
+      assert(f&&t&&f!==t,'เลือกสองทะเบียนต่างกัน');
+      const snapshot=structuredClone(state);
+      mergeRegistry(snapshot,kind,f,t,'ตรวจตัวอย่าง',state.revision,currentRole);
+      reviewed=state.revision;
+      const a=kind==='owner'?snapshot.animals.filter(x=>x.ownerId===t&&!x.mergedInto).map(x=>x.hn+' · '+x.pet).join(', '):snapshot.visits.filter(v=>canonicalHn(snapshot,v.hn)===t).length+' Visit · คงเอกสารเดิม';
+      preview.replaceChildren(el('p',f+' → '+t),el('p',a),el('p','เก็บทะเบียนเดิมเป็นประวัติ ไม่ลบเอกสารหรือปรับยอดเงิน/สต๊อก','small'));
+    }catch(e){reviewed=-1;preview.textContent=e.message}
+  });
+  for(const field of [from,to])field.querySelector('select').onchange=()=>{reviewed=-1;preview.textContent='ตรวจตัวอย่างอีกครั้ง'};
+  form(kind==='owner'?'Merge Owner':'Merge Pet / HN',[from,to,previewBtn,preview,reason,check],'ยืนยันรวมทะเบียน',data=>{
+    const f=fieldValue(data,'merge_from'),t=fieldValue(data,'merge_to');
+    assert(fieldValue(data,'confirm')==='MERGE'&&reviewed>=0,'ตรวจผลก่อนรวมและพิมพ์ MERGE');
+    return save(store=>mergeRegistry(store,kind,f,t,fieldValue(data,'reason'),reviewed,currentRole),'รวมทะเบียนแล้ว · ย้อนกลับได้ก่อนมีการบันทึกอื่น');
+  },'ข้อมูลทดลองเท่านั้น · ห้ามรวมจากชื่ออย่างเดียว · การรวม HN เก็บเลขเดิมและบิลเก่า');
+}
+function classicOwnerRegistry(){
+  const box=el('div'),search=classicSearch(),tools=el('div',undefined,'classic-controls');
+  const draw=()=>box.replaceChildren(table(['Owner ID','Name','Mobile','Pet','',''],state.owners.filter(o=>!o.mergedInto&&[o.id,o.name,o.phone].some(v=>String(v??'').toLowerCase().includes(search.value.toLowerCase()))).map(o=>[o.id,o.name,o.phone||'—',state.animals.filter(a=>a.ownerId===o.id&&!a.mergedInto).map(a=>a.pet+' · '+a.hn).join(', '),btn('แก้เจ้าของ',()=>ownerForm(o)),btn('เพิ่มสัตว์',()=>animalForm(null,o.id))]),'ไม่พบเจ้าของ',true));
+  tools.append(search,btn('เพิ่มเจ้าของ',()=>ownerForm(),'primary'),...(['all','manager'].includes(currentRole)?[btn('Merge Owner',()=>mergeForm('owner'))]:[]));search.oninput=draw;draw();return [classicHeading('Owner'),card('',tools,box)];
+}
+function classicAnimalRegistry(){
+  const box=el('div'),search=classicSearch(),tools=el('div',undefined,'classic-controls');
+  const draw=()=>box.replaceChildren(table(['HN.','Pet Name','Species','Owner','ทะเบียน'],animals().filter(p=>classicPetMatches(p,search.value)).map(p=>{
+    const actions=el('div',undefined,'classic-controls');
+    actions.append(btn('แก้ทะเบียน',()=>animalForm(p)),btn('Treatment History',()=>openHistory(p.hn)),...(!p.deceased?[btn('ทำนัด',()=>book(p)),btn('ลงคิว',()=>{classicGo('01');queueChoosePet(p)})]:[]));
+    return [p.hn,p.pet,p.species,p.owner,actions]
+  }),'ไม่พบสัตว์',true));
+  tools.append(search,btn('เพิ่มสัตว์',()=>{clearQueue();classicGo('01')},'primary'),...(['all','manager'].includes(currentRole)?[btn('Merge Pet / HN',()=>mergeForm('pet'))]:[]));search.oninput=draw;draw();return [classicHeading(classicId==='31'?'Pet Register':'Pet'),card('',tools,box)];
+}
+function choosePetForAppointment(defaultDate=''){
+  queueSearchDialog('Pet Search',q=>animals().filter(p=>!p.deceased&&classicPetMatches(p,q)).map(p=>[p,[p.hn,p.pet,p.species,p.owner,p.phone||'—']]),p=>{
+    $('dialog').close();
+    book(p,null,{date:defaultDate&&defaultDate>=day()?defaultDate:day()});
+  },['HN.','Pet Name','Species','Owner','Mobile']);
+}
+
+// Classic registration uses the same transaction and record constructor as other registration paths.
+let queueOwnerId='', queueAppointmentId='', queueDraft={}, queueSelection=null, queueOwnerSelection=null;
+let queueModeOwner='general',queueModePet='general',queueRequestId='';
+function clearQueue(){
+  queueHN=queueOwnerId=queueAppointmentId='';queueDraft={};queueSelection=queueOwnerSelection=null;
+  queueModeOwner=queueModePet='general';queueRequestId='';
+}
+function queueCapture(){
+  const form=document.getElementById('classic-register');
+  if(form)for(const [k,v] of new FormData(form))if(typeof v==='string'||v.size)queueDraft[k]=v;
+}
+function queueChoosePet(p,appointment=null){
+  clearQueue();queueHN=p.hn;queueOwnerId=p.ownerId;queueSelection=p;
+  queueOwnerSelection=state.owners.find(o=>o.id===p.ownerId);
+  queueAppointmentId=appointment?.id??'';
+  if(appointment?.vet&&appointment.vet!=='ยังไม่ระบุ')queueDraft.vet=appointment.vet;
+  $('dialog').close();render();document.querySelector('#classic-register [name=vet]')?.focus();
+}
+function queueChooseOwner(o){
+  queueCapture();
+  if(queueHN){clearQueue()}
+  queueOwnerId=o.id;queueOwnerSelection=o;
+  for(const k of Object.keys(queueDraft))if(k.startsWith('own_'))delete queueDraft[k];
+  $('dialog').close();render();document.querySelector('#classic-register [name=pet]')?.focus();
+}
+function queueSearchDialog(title,drawRows,choose,columns){
+  queueCapture();
+  $('dialog-title').textContent=title;
+  const result=el('div'),search=classicSearch(''),limit=input('searchLimit','Show entries',{choices:pickOptions(['10','25','50','100']),value:'25'});
+  const pageActions=el('div',undefined,'classic-controls'),pager=el('span','','muted small');let page=0;
+  const draw=()=>{
+    const rows=drawRows(search.value.trim().toLowerCase()),size=Number(limit.querySelector('select').value);
+    page=Math.min(page,Math.max(0,Math.ceil(rows.length/size)-1));
+    const visible=rows.slice(page*size,page*size+size);
+    const grid=table([...columns,''],visible.map(([record,cells])=>[btn(String(cells[0]),()=>choose(record),'classic-pet-select'),...cells.slice(1),btn('เลือก',()=>choose(record),'primary')]),'No matching records found',true);
+    grid.querySelectorAll('tbody tr').forEach((tr,i)=>{tr.style.cursor='pointer';tr.onclick=e=>{if(!e.target.closest('button'))choose(visible[i][0])}});
+    result.replaceChildren(grid);
+    pager.textContent=(rows.length?page*size+1:0)+'–'+Math.min(rows.length,(page+1)*size)+' / '+rows.length;
+    previous.disabled=page===0;next.disabled=(page+1)*size>=rows.length;
+  };
+  const previous=btn('Previous',()=>{page--;draw()}),next=btn('Next',()=>{page++;draw()});
+  pageActions.append(previous,pager,next);
+  search.oninput=()=>{page=0;draw()};limit.querySelector('select').onchange=()=>{page=0;draw()};
+  const bar=el('div',undefined,'classic-controls');bar.append(search,limit,btn('Reset',()=>{search.value='';page=0;draw();search.focus()}));
+  $('dialog-body').replaceChildren(bar,result,pageActions,btn('Close',dismissDialog));
+  $('dialog').classList.add('wide-search');$('dialog').showModal();draw();search.focus();
+}
+function classicOwnerSearch(){
+  queueSearchDialog('Customer Search',q=>state.owners.filter(o=>!o.mergedInto&&[o.id,o.name,o.phone,o.details?.nickname,o.details?.address].some(v=>String(v??'').toLowerCase().includes(q))).map(o=>[o,[o.id,o.details?.documentNumber?'••••':'—',o.name,o.details?.nickname||'—',o.details?.address||'—',o.phone||'—']]),queueChooseOwner,['#','National Id','Name','Nickname','Address','Mobile']);
+}
+function classicAppointmentSearch(){
+  queueSearchDialog('Appoint Search',q=>state.appointments.filter(a=>a.status==='booked').flatMap(a=>{const p=animals().find(p=>p.hn===a.hn);return p&&[a.id,p.hn,p.pet,p.owner,a.date].some(v=>String(v).toLowerCase().includes(q))?[[{p,a},[a.id,a.date+' '+a.time,p.pet,p.hn,p.owner,a.vet]]]:[]}),({p,a})=>queueChoosePet(p,a),['Appointment','Date','Pet Name','HN.','Owner','Veterinary']);
 }
 function classicQueue(){
   const pet=animals().find(p=>p.hn===queueHN);
-  const owner=pet&&state.owners.find(o=>o.id===pet.ownerId);
-  const activeVisit=pet&&state.visits.find(v=>v.hn===pet.hn&&active(v));
-  const chooser=el('div',undefined,'classic-controls');
-  const select=btn('⌕  Pet Search',classicPetSearch,'primary');select.setAttribute('aria-label','Pet Search');select.title='Pet Search';
-  chooser.append(select,btn('New Customer',()=>register()));
-  if(pet)chooser.append(btn('Reset',()=>{queueHN='';render()}));
-  const status=el('div',pet?'Old Customer · '+pet.hn+' — '+pet.pet:'New Customer · ยังไม่ได้เลือกทะเบียน','classic-selected');
-  const panels=el('div',undefined,'classic-two');
-  panels.append(classicFields(pet?'Old Customer':'New Customer',[
-    ['Name',owner?.name],['Owner ID',owner?.id],['Mobile',owner?.phone],['Address',owner?.details?.address]
-  ]),classicFields('Pet',[
-    ['HN.',pet?.hn],['Pet Name',pet?.pet],['Species',pet?.species],['Sex',pet?.profile?.sex],['Breed',pet?.profile?.breed],['Weight',pet?.weight]
-  ]));
-  const handoff=el('div',undefined,'classic-controls');
-  const open=btn(activeVisit?'เปิดเคสเดิม':'ลงคิวตรวจ',()=>{
-    const p=animals().find(p=>p.hn===queueHN);if(!p)return;
-    const v=state.visits.find(v=>v.hn===p.hn&&active(v));
-    if(v)showCase(v.id);else register(p);
-  },'primary');
-  open.disabled=!pet||(!activeVisit&&isDeceased(pet.hn));handoff.append(open);
-  if(pet)handoff.append(btn('Treatment History',()=>openHistory(pet.hn)),btn('แก้ทะเบียนสัตว์',()=>animalForm(pet)));
-  return [classicHeading('Queue / Register'),card('',chooser,status,panels,handoff,
-    el('p','เลือกทะเบียนจะยังไม่สร้าง Visit · ปุ่มลงคิวใช้ฟอร์ม Veterinary / Examination Room เดิมของ VetFlow จนกว่าจะยืนยัน Apply และ Save ของต้นฉบับ','small muted'))];
+  const owner=state.owners.find(o=>o.id===(pet?.ownerId||queueOwnerId)&&!o.mergedInto);
+  const current=pet&&state.visits.find(v=>canonicalHn(state,v.hn)===pet.hn&&active(v));
+  const root=el('form',undefined,'classic-register');root.id='classic-register';
+  const top=el('div',undefined,'register-top');
+  const search=btn('Pet Search',classicPetSearch,'primary'),appt=btn('Appoint Search',classicAppointmentSearch);
+  const q=el('output',current?String(current.queue):'Auto','queue-number');q.setAttribute('aria-label','Q.');
+  const field=(key,label,options={})=>input(key,label,{...options,value:queueDraft[key]??options.value??''});
+  const vet=field('vet','Veterinary',{choices:staffChoices('สัตวแพทย์',pet?.vet,'รอจัดสรร'),value:pet?.vet??''});
+  const room=field('room','Examination Room',{choices:referenceChoices('rooms',pet?.room),value:pet?.room??rooms[2]});
+  const qbox=el('div',undefined,'register-q');qbox.append(el('span','Q.'),q);
+  top.append(search,appt,vet,room,qbox);
+  const actions=el('div',undefined,'register-actions');
+  const reset=btn('Reset',()=>{clearQueue();render();document.querySelector('#classic-register [name=own_name]')?.focus()});
+  const saveReg=btn('บันทึกทะเบียน',()=>submit(false));
+  const enqueue=btn(current?'เปิดเคสเดิม':'ลงคิวตรวจ',()=>current?showCase(current.id):submit(true),'primary');
+  saveReg.disabled=!!pet;enqueue.disabled=!!pet?.deceased;
+  actions.append(reset,saveReg,enqueue);
+  top.append(actions);
+  const hint=el('p','','full owner-hint');hint.setAttribute('aria-live','polite');
+  const ownerName=field('own_name','Name',{value:owner?.name,locked:!!owner});
+  ownerName.querySelector('input').oninput=()=>hint.replaceChildren(...ownerMatches(ownerName.querySelector('input').value));
+  const ownerFieldsUI=[
+    field('own_documentNumber','National Id / Tax Id.',{required:false,value:owner?.details?.documentNumber,locked:!!owner}),
+    field('own_passport','Passport Id',{required:false,value:owner?.details?.passport,locked:!!owner}),
+    ownerName,field('own_surname','Surname',{required:false,value:owner?.details?.surname,locked:!!owner}),
+    field('own_nickname','Nickname',{required:false,value:owner?.details?.nickname,locked:!!owner}),
+    field('own_sex','Sex',{required:false,value:owner?.details?.sex,locked:!!owner}),
+    field('own_birthday','Birthday',{required:false,type:'date',value:owner?.details?.birthday,locked:!!owner}),
+    field('own_mobile','Mobile',{required:false,value:owner?.phone,locked:!!owner}),
+    field('own_phone','Phone',{required:false,value:owner?.details?.phone,locked:!!owner}),
+    field('own_email','Email',{required:false,type:'email',value:owner?.details?.email,locked:!!owner}),
+    field('own_notes','Note',{required:false,value:owner?.details?.notes,locked:!!owner}),
+    field('own_line','Line User Id',{required:false,value:owner?.details?.line,locked:!!owner}),hint
+  ];
+  const address=field('own_address','Address',{type:'textarea',required:false,value:owner?.details?.address,locked:!!owner});
+  const ownerGrid=el('div',undefined,'fields');ownerGrid.append(...ownerFieldsUI);
+  const addressGrid=el('div',undefined,'fields');addressGrid.append(address);
+  const ownerTools=el('div',undefined,'register-panel-actions');ownerTools.append(btn('Customer Search',classicOwnerSearch),btn('Card Read',()=>queueHardware('Card Read','ยังไม่เชื่อมเครื่องอ่านบัตรใน UAT ใช้ Customer Search หรือกรอกเอง',classicOwnerSearch)));
+  if(owner)ownerTools.append(btn('แก้ทะเบียนเจ้าของ',()=>{queueCapture();ownerForm(owner)}));
+  const ownerTabs=el('div',undefined,'register-tabs');
+  function ownerTab(mode){queueCapture();queueModeOwner=mode;render()}
+  ownerTabs.append(...[['general','General'],['address','Address'],['picture','Picture']].map(([mode,label])=>btn(label,()=>ownerTab(mode),queueModeOwner===mode?'selected-tab':'')));
+  const ownerPicture=el('div','รูปเจ้าของยังไม่รองรับใน UAT','muted small');
+  ownerGrid.hidden=queueModeOwner!=='general'; addressGrid.hidden=queueModeOwner!=='address';ownerPicture.hidden=queueModeOwner!=='picture';
+  const left=card(owner?'Old Customer':'New Customer',ownerTools,ownerTabs,ownerGrid,addressGrid,ownerPicture);
+  const hn=field('hn','HN.',{value:pet?.hn??'Auto',locked:true});
+  const petName=field('pet','Pet Name',{value:pet?.pet,locked:!!pet});
+  const species=pet?field('species','Species/Type',{value:pet.species,locked:true}):field('species','Species/Type',{choices:referenceChoices('species')});
+  const profiles=animalProfileFields(pet?.profile).map(f=>{
+    const c=f.querySelector('[name]'),key=c.name; const labels={microchip:'Microchip',breed:'Breed',sex:'Sex',dob:'Birthday',color:'Color',neutered:'Neutering',marks:'Earmark',allergy:'Allergy',legacyHn:'HN เดิม',photo:'Picture'};
+    f.querySelector('span').textContent=labels[key]??key;
+    if(typeof queueDraft[key]==='string'&&c.type!=='file')c.value=queueDraft[key];
+    if(pet){if(c.tagName==='SELECT'||c.type==='file')c.disabled=true;else c.readOnly=true;}
+    return f;
+  });
+  const picture=profiles.find(f=>f.querySelector('[name=photo]'));
+  const petGrid=el('div',undefined,'fields');petGrid.append(hn,petName,species,...profiles.filter(f=>f!==picture),field('pet_note','Note',{required:false,value:pet?.profile?.note,locked:!!pet}));
+  const pictureGrid=el('div',undefined,'fields');pictureGrid.append(picture);
+  if(pet?.profile?.photo&&validAttachment(pet.profile.photo)){const img=el('img');img.src=pet.profile.photo.url;img.alt='Picture';img.className='pet-photo';pictureGrid.append(img)}
+  const cardGrid=el('div',undefined,'fields');cardGrid.append(el('p',pet?pet.hn+' · '+pet.pet+' · '+pet.owner:'บันทึกทะเบียนก่อนเปิด Animal Card','small'));
+  const petTools=el('div',undefined,'register-panel-actions');
+  petTools.append(btn('QR Scan',()=>queueHardware('QR Scan','กรอกรหัส HN หรือรหัสจากเครื่องสแกนแบบแป้นพิมพ์ แล้วเลือกผลค้นหา',classicPetSearch)));
+  if(pet&&!pet.deceased)petTools.append(btn('ทำนัด',()=>{queueCapture();book(pet)}));
+  if(pet)petTools.append(btn('แก้ทะเบียนสัตว์',()=>{queueCapture();animalForm(pet)}),btn('Treatment History',()=>{queueCapture();openHistory(pet.hn)}));
+  const petTabs=el('div',undefined,'register-tabs');
+  petTabs.append(...[['general','General'],['picture','Picture'],['card','Animal Card']].map(([mode,label])=>btn(label,()=>{queueCapture();queueModePet=mode;render()},queueModePet===mode?'selected-tab':'')));
+  petGrid.hidden=queueModePet!=='general';pictureGrid.hidden=queueModePet!=='picture';cardGrid.hidden=queueModePet!=='card';
+  const right=card('Pet',petTools,petTabs,petGrid,pictureGrid,cardGrid);
+  const panels=el('div',undefined,'register-panels');panels.append(left,right);
+  const triage=el('div',undefined,'fields');triage.append(...triageFields(pet??{}).filter(f=>!['vet','room'].includes(f.querySelector('[name]').name)));
+  for(const c of triage.querySelectorAll('[name]'))if(queueDraft[c.name]!==undefined)c.value=queueDraft[c.name];
+  const error=el('p','','feedback error');error.setAttribute('role','alert');
+  root.append(top,error,panels,card('คัดกรอง',triage));
+  root.oninput=queueCapture;root.onchange=queueCapture;
+  root.onsubmit=e=>{e.preventDefault();if(!busy)enqueue.focus()};
+  async function submit(openVisit){
+    if(busy)return;
+    error.textContent='';
+    queueCapture();
+    // Hidden tab fields remain in the form; focus the appropriate panel before reporting validation.
+    const missing=[...root.querySelectorAll('input,select,textarea')].find(c=>!c.disabled&&!c.checkValidity());
+    if(missing){const name=missing.name;
+      if(name.startsWith('own_'))queueModeOwner='general';else queueModePet='general';
+      render();document.querySelector('#classic-register [name="'+name+'"]')?.focus();say('ตรวจสอบ '+missing.closest('label').textContent,true);return;}
+    const data=new FormData(root);for(const [key,v] of Object.entries(queueDraft))if(typeof v!=='string'&&v?.size)data.set(key,v);
+    if(!queueRequestId)queueRequestId=crypto.randomUUID();
+    const requestId=queueRequestId;
+    saveReg.disabled=enqueue.disabled=true;
+    let result;
+    try{
+      const profile=pet?null:await readAnimalProfile(data);if(profile)profile.note=String(data.get('pet_note')??'').trim();
+      const identity=pet?null:{name:fieldValue(data,'own_name'),phone:String(data.get('own_mobile')??'').trim(),details:Object.fromEntries(['documentNumber','passport','surname','nickname','sex','birthday','phone','email','notes','line','address'].map(k=>[k,String(data.get('own_'+k)??'').trim()]).filter(([,v])=>v))};
+      const petData=pet?null:{pet:fieldValue(data,'pet'),species:fieldValue(data,'species'),profile};
+      const triageData=openVisit?readTriage(data):null;
+      await save(store=>{
+        result=commitClassicRegistration(store,{pet:queueSelection??pet,owner:queueOwnerSelection??owner,identity,petData,triage:triageData,appointmentId:queueAppointmentId,requestId,openVisit});
+      },openVisit?'ลงคิว OPD แล้ว':'บันทึกทะเบียนแล้ว',()=>{
+        clearQueue();
+        if(result.visitId)focusCase(result.visitId);
+        else {queueHN=result.hn;const p=animals().find(a=>a.hn===result.hn);queueSelection=p;queueOwnerId=p?.ownerId??'';queueOwnerSelection=state.owners.find(o=>o.id===queueOwnerId)}
+      });
+    }catch(e){error.textContent=e.message}
+    finally{saveReg.disabled=!!pet;enqueue.disabled=!!pet?.deceased}
+  }
+  return [classicHeading('Queue / Register'),root,el('p','UAT · บันทึกทะเบียน และ ลงคิวตรวจ เป็นคำสั่งที่แยกชัดเจน ผลปุ่ม Apply / Save ของระบบเดิมยังรอหลักฐานจาก sandbox','small muted')];
 }
-function classicHistory(){
-  const pet=animals().find(p=>p.hn===historyHN);
+function queueHardware(title,message,action){
+  queueCapture();$('dialog-title').textContent=title;
+  $('dialog-body').replaceChildren(el('p',message),btn('เปิดหน้าค้นหา',()=>{$('dialog').close();action()},'primary'),btn('Close',dismissDialog));
+  $('dialog').showModal();
+}
+function commitClassicRegistration(store,opts){
+  const {pet,owner,identity,petData,triage,appointmentId,requestId,openVisit}=opts;
+  const requests=store.registrationRequests??={};
+  if(requests[requestId])return requests[requestId];
+  let a,o;
   if(pet){
-    const records=state.visits.filter(v=>v.hn===pet.hn).sort((a,b)=>b.queued-a.queued);
+    a=store.animals.find(row=>row.hn===pet.hn&&!row.mergedInto);
+    o=store.owners.find(row=>row.id===a?.ownerId&&!row.mergedInto);
+    assert(a&&o&&a.version===pet.version&&o.version===pet.ownerVersion,'ทะเบียนเปลี่ยนแล้ว กรุณาค้นใหม่');
+  }else{
+    assert(petData?.pet&&petData.species,'ระบุชื่อและชนิดสัตว์');
+    if(owner){
+      o=store.owners.find(row=>row.id===owner.id&&!row.mergedInto);
+      assert(o&&o.version===owner.version,'ทะเบียนเจ้าของเปลี่ยนแล้ว กรุณาค้นใหม่');
+    }else{
+      assert(identity?.name,'ระบุชื่อเจ้าของ');
+      o=addOwner(store,identity.name,identity.phone);o.details=identity.details;
+    }
+    checkMicrochip(store,petData.profile?.microchip);
+    a={hn:allocateClassicCode(store,'hn'),pet:petData.pet,species:petData.species,profile:petData.profile,ownerId:o.id,version:0};
+    store.animals.push(a);
+  }
+  assert(!a.deceased,'สัตว์ตัวนี้เสียชีวิตแล้ว');
+  const result={hn:a.hn};
+  if(openVisit){
+    assert(!store.visits.some(v=>canonicalHn(store,v.hn)===a.hn&&active(v)),'มีเคสเปิดอยู่ กรุณาเปิดเคสเดิม');
+    const apt=appointmentId&&store.appointments.find(row=>row.id===appointmentId&&row.status==='booked'&&canonicalHn(store,row.hn)===a.hn);
+    assert(!appointmentId||apt,'นัดนี้เปลี่ยนแล้ว กรุณาเลือกใหม่');
+    const visit=newRecord(store,{pet:a.pet,owner:o.name,hn:a.hn,species:a.species,...triage});
+    if(apt){apt.status='arrived';apt.visitId=visit.id}
+    result.visitId=visit.id;
+  }
+  requests[requestId]=result;return result;
+}
+
+function classicHistory(){
+  const pet=historyHN&&animals().find(p=>p.hn===canonicalHn(state,historyHN));
+  if(pet){
+    const records=state.visits.filter(v=>canonicalHn(state,v.hn)===pet.hn).sort((a,b)=>b.queued-a.queued);
     const entries=records.map((visit,i)=>{
       const box=el('details',undefined,'classic-history-entry');box.open=i===0;
       box.append(el('summary',thaiDate(visit.date)+' · '+visit.id+' · '+stages[visit.status]));
-      const last=[...visit.events].reverse().find(e=>e.exam)?.exam??{};
+      const last=latestExam(visit);
       const pair=[['Symptom',visit.symptom],['Investigate',visit.labs.map(l=>l.label+(l.result?': '+l.result:'')).join('\n')],
         ['Dx',last.diagnosis??last.diagnosisCode],['Medication',visit.orders.map(o=>(o.productSnapshot??product(o.item))?.label+' × '+o.quantity).join('\n')],
-        ['Weight',visit.weight],['Procedure',visit.charges.map(c=>c.label).join('\n')]];
+        ['Weight',last.weight||visit.weight],['Vaccine',(state.vaccinations??[]).filter(v=>v.hn===visit.hn&&v.visit===visit.id).map(v=>v.name||v.label||'วัคซีน').join('\n')],['Procedure',visit.charges.map(c=>c.label).join('\n')]];
       for(const [k,v] of pair)box.append(el('p',k+' — '+(v||'—')));
       box.append(btn('เปิดเคส '+visit.id,()=>showCase(visit.id)));
       return box;
@@ -5178,18 +5465,23 @@ function classicVisits(id){
   const status=input('classicStatus','Status',{choices:[['all','ทั้งหมด'],...Object.entries(stages)],value:filter});
   const search=classicSearch(query),limit=input('classicLimit','Show entries',{choices:[['10','10'],['25','25'],['50','50']],value:'25'});
   const s=start.querySelector('input'),e=end.querySelector('input'),f=status.querySelector('select'),l=limit.querySelector('select');
+  let page=0,signature='';const pager=el('div',undefined,'classic-controls');
   const draw=()=>{
+    const nextSignature=[s.value,e.value,f.value,l.value,search.value].join('|');if(nextSignature!==signature){page=0;signature=nextSignature;}
     visitDay=s.value;visitEndDay=e.value;filter=f.value;query=search.value.trim().toLowerCase();
     if(visitDay&&visitEndDay&&visitDay>visitEndDay){results.replaceChildren(el('p','Start Date ต้องไม่อยู่หลัง End Date','feedback error'));return}
     const found=source.filter(v=>{const d=ipd?day(wardQueueDate(v)):v.date;return matches(v)&&(filter==='all'||v.status===filter)&&(!visitDay||d>=visitDay)&&(!visitEndDay||d<=visitEndDay)});
     const columns=doctor?(ipd?['Admit','Veterinary','Owner','Ill Pet','HN.','Symptom','Status','']:['Date','Q.','Veterinary','Owner','Ill Pet','HN.','Species','Symptom','Status','']):(ipd?['Admit','Room','Ill Pet','HN.','Species','Owner','Veterinary','Payment','']:['Date','Q.','Room','Ill Pet','HN.','Species','Owner','Veterinary','Payment','']);
-    const rows=found.slice(0,Number(l.value)).map(v=>{
+    const size=Number(l.value);page=Math.min(page,Math.max(0,Math.ceil(found.length/size)-1));
+    const rows=found.slice(page*size,(page+1)*size).map(v=>{
       const action=btn(doctor?'เปิดตรวจ':'เปิดเคส',()=>showCase(v.id,ipd?'ward':'clinical'));
       if(doctor)return ipd?[clock(wardQueueDate(v)),v.vet,v.owner,v.pet,v.hn,v.symptom,badge(stages[v.status]),action]:[v.date,v.queue,v.vet,v.owner,v.pet,v.hn,v.species,v.symptom,badge(stages[v.status]),action];
       const money=balance(v)>0?baht(balance(v)):badge('ไม่มีค้าง');
       return ipd?[clock(wardQueueDate(v)),v.cage,v.pet,v.hn,v.species,v.owner,v.vet,money,action]:[v.date,v.queue,v.room,v.pet,v.hn,v.species,v.owner,v.vet,money,action];
     });
-    results.replaceChildren(el('p',found.length+' รายการ','small muted'),table(columns,rows,'No matching records found',true));
+    const prev=btn('Previous',()=>{page--;draw()}),next=btn('Next',()=>{page++;draw()});prev.disabled=page===0;next.disabled=(page+1)*size>=found.length;
+    pager.replaceChildren(prev,el('span',(found.length?page*size+1:0)+'–'+Math.min(found.length,(page+1)*size)+' / '+found.length,'small muted'),next);
+    results.replaceChildren(el('p',found.length+' รายการ','small muted'),table(columns,rows,'No matching records found',true),pager);
   };
   controls.append(start,end,status,btn('Search',draw),btn('Reset',()=>{s.value=e.value=search.value='';f.value='all';draw()}),search,limit);
   search.oninput=f.onchange=l.onchange=draw;draw();
@@ -5228,7 +5520,7 @@ function classicReportIndex(){
 }
 function classicGap(m){
   const related={'16':'18','27':'26','28':'26','43':'10','52':'53','54':'53','55':'63','56':'63'}[classicId];
-  return [classicHeading(m.heading||m.label),card('',el('p','ยังไม่พร้อมใน v0.9.0','classic-note'),
+  return [classicHeading(m.heading||m.label),card('',el('p','ยังไม่พร้อมใน v0.9.5','classic-note'),
     el('p','หน้านี้อยู่ในผัง Classic แล้ว แต่คู่ฟังก์ชันยังไม่ยืนยัน จึงยังไม่สร้างหรือคำนวณข้อมูลแทนต้นฉบับ'),
     ...(related?[btn('ดูงานที่มีอยู่: '+classicScreens[related].label,()=>classicGo(related))]:[]))];
 }
@@ -5238,6 +5530,8 @@ function classicPage(){
   if(m.gap)return classicGap(m);
   if(classicId==='00')return classicDashboard();
   if(classicId==='01')return classicQueue();
+  if(classicId==='33')return classicOwnerRegistry();
+  if(['31','34'].includes(classicId))return classicAnimalRegistry();
   if(['02','03','14','15'].includes(classicId))return classicVisits(classicId);
   if(classicId==='18')return classicHistory();
   if(classicId==='63')return classicReportIndex();
@@ -5281,7 +5575,7 @@ function setupNavigation(){
     const toggle=btn(area,()=>setGroup(section,toggle.getAttribute('aria-expanded')!=='true'),'nav-toggle');
     const list=el('div',undefined,'nav-items');list.id='nav-'+area.replaceAll(' ','-');
     toggle.setAttribute('aria-controls',list.id);
-    for(const [id,m] of Object.entries(classicScreens).filter(([id,m])=>m.area===area)){
+    for(const [id,m] of Object.entries(classicScreens).filter(([id,m])=>m.area===area).sort((a,b)=>Number(a[0])-Number(b[0]))){
       const link=btn(m.label,()=>classicGo(id));link.dataset.route=id;
       if(m.gap){link.classList.add('classic-gap-link');link.title='ยังไม่พร้อม · UAT'}
       list.append(link);
@@ -5314,7 +5608,7 @@ function setupNavigation(){
   for(const [key,label] of Object.entries(roles)){const option=el('option',label);option.value=key;role.append(option)}
   role.value=currentRole;
   role.onchange=()=>{
-    currentRole=role.value;remember('role',currentRole);classicContext.clear();queueHN=classicSearchText=classicHistoryPet='';
+    currentRole=role.value;remember('role',currentRole);classicContext.clear();clearQueue();classicSearchText=classicHistoryPet='';
     query=historyHN=visitDay=visitEndDay='';filter='all';find.value='';draw();classicSetPage('00');render(true);resetScroll();
   };
   const roleBox=el('label',undefined,'role-pick');roleBox.append(el('span','บทบาททดลอง','small'),role);
@@ -5372,10 +5666,10 @@ function render(focusHeading=false){
 $('mobile-menu').onclick=()=>setMenu($('nav').dataset.expanded!=='true');
 $('dialog-close').onclick=dismissDialog;
 $('guide').onclick=()=>{
-  $('dialog-title').textContent='VetFlow Classic · UAT 0.9.0';
+  $('dialog-title').textContent='VetFlow Classic · UAT 0.9.5';
   const steps=el('ol');
   for(const text of ['Counter → Queue/Register → Pet Search. ค้น “เต่า” จะมีทะเบียนสมมติ 2 ตัว เลือกตัวที่ต้องการโดยดู HN.',
-    'เลือกแล้วตรวจ New/Old Customer และข้อมูลสัตว์ ก่อนลงคิวด้วยฟอร์ม VetFlow เดิม.',
+    'กรอกทะเบียนเจ้าของและสัตว์ในหน้าเดียว เลือกหมอและห้อง จากนั้นบันทึกทะเบียนหรือลงคิวตรวจ',
     'Doctor → Treatment OPD และ Treatment History เพื่อดูคิวและประวัติ.',
     'ทดลองเมนู POS, Pharmacy, IPD และคลังด้วยข้อมูลจำลอง ฟังก์ชันที่ยังไม่ได้ตรวจรับมีคำเตือน.',
     'จุดที่ขึ้นว่ายังไม่พร้อม 8 หน้าแสดงช่องว่างเพื่อไม่ให้เข้าใจผิดว่ารายงานหรือสูตรทำงานครบ.'])steps.append(el('li',text));
@@ -5407,7 +5701,7 @@ async function start(){
     // One-page app: the browser Back and Forward buttons move between screens without reloading.
     window.addEventListener('popstate',()=>{if(busy){history.pushState(null,'',routeHash());return}classicRemember();if($('dialog').open)$('dialog').close();if(readHash()){say('');render(true);document.querySelector('.workspace').scrollTop=classicContext.get(classicId)?.scroll??0}});
     $('dialog').addEventListener('cancel',event=>{if(busy)event.preventDefault()});
-    $('dialog').addEventListener('close',refreshView);
+    $('dialog').addEventListener('close',()=>{if(!$('dialog').open)$('dialog').classList.remove('clinical-editor','wide-search');refreshView()});
     $('view').addEventListener('focusout',()=>setTimeout(refreshView,0));
     if(channel)channel.onmessage=syncState;
     window.addEventListener('pageshow',syncState);
