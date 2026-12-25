@@ -4854,6 +4854,7 @@ function offerUndo(before,message){
     }catch(error){say(error.message,true);return}
     finally{busy=false}
     channel?.postMessage('changed');
+    if(route==='case'&&!state.visits.some(v=>v.id===selected))classicSetPage(returnClassic);
     render();
     say('ย้อนกลับแล้ว · '+message);
   },'undo');
@@ -5141,7 +5142,7 @@ function classicQueue(){
     el('p','เลือกทะเบียนจะยังไม่สร้าง Visit · ปุ่มลงคิวใช้ฟอร์ม Veterinary / Examination Room เดิมของ VetFlow จนกว่าจะยืนยัน Apply และ Save ของต้นฉบับ','small muted'))];
 }
 function classicHistory(){
-  const pet=animals().find(p=>p.hn===(historyHN||classicHistoryPet));
+  const pet=animals().find(p=>p.hn===historyHN);
   if(pet){
     const records=state.visits.filter(v=>v.hn===pet.hn).sort((a,b)=>b.queued-a.queued);
     const entries=records.map((visit,i)=>{
@@ -5354,6 +5355,7 @@ function render(focusHeading=false){
   if(location.hash!==routeHash())history.pushState(null,'',routeHash());
   document.title=($('nav').querySelector('[aria-current=page]')?.textContent??'VetFlow')+' · VetFlow Classic UAT';
   $('view').replaceChildren(...(route==='case'?caseView():classicPage()));
+  if(route==='case')document.title=($('view').querySelector('h1')?.textContent??'Case')+' · VetFlow Classic UAT';
   $('view').setAttribute('aria-busy','false');
   if(focusHeading||focusedAction!==null){
     const heading=$('view').querySelector('h1');
