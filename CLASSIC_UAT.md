@@ -26,7 +26,7 @@ Passed locally: route mapping completeness, view/preset mapping validity, explic
 3. Check Sale and Services, Pharmacy Room, Inventory, Receipt/Tax Invoice, appointment/calendar, all with synthetic data. Compare labels, actions and order with the expected task workflow.
 4. Show an unavailable item; no invented report totals or data changes.
 
-Browser confirmed the initial deployment on 25 December: Dashboard, duplicate-name search, select DEMO-T001, create synthetic SIM-0005/BILL-0005 and Undo; restored 4 initial example visits. Follow-up commit fixes missing-case navigation after Undo, stale history fallback and case-tab browser title; locally syntax and Node tests passed. Browser regression of the follow-up remains to be confirmed separately if deployment is pending.
+Browser confirmed the initial deployment on 25 December: Dashboard, duplicate-name search, select DEMO-T001, create synthetic SIM-0005/BILL-0005 and Undo; restored 4 initial example visits. Follow-up commit fixes missing-case navigation after Undo, stale history fallback and case-tab browser title; locally syntax and Node tests passed. Follow-up browser regression passed on the live site: register DEMO-T001, create the synthetic visit and bill, Undo successfully returns to Queue/Register with the selected HN retained; Dashboard shows the original 4 visits. The stale history and case-title changes were syntax-checked; this manual regression focused on registration and Undo.
 
 ## Explicit incomplete screens
 16 Treatment OD; 27 Drug Use; 28 Drug Use Unit; 43 Form Manage; 52 Total Sales By Vet; 54 Share of fee by item; 55 Report Sumary; 56 Chart and Stat.
